@@ -23,7 +23,7 @@ None of these are finished yet.
 |---|---|---|
 | Nuxt 4 (Vue 3) | Building the site from components | Set up |
 | HTML, CSS, JavaScript | Structure, styles and features | In use as the site is built |
-| Tailwind CSS | Styling with my own colours, fonts and spacing | Planned |
+| Tailwind CSS | Styling with my own colours, fonts and spacing | Set up |
 | Git and GitHub | Saving and sharing the code | In use |
 | Vercel | Hosting the live site | Planned |
 
@@ -32,6 +32,7 @@ None of these are finished yet.
 ```
 my-portfolio/
 ├── app/
+│   ├── assets/css/        (shared styles)
 │   └── app.vue            (main page file)
 ├── docs/
 │   ├── issues-log.md      (problems and how I fixed them)
@@ -48,7 +49,7 @@ my-portfolio/
 └── README.md
 ```
 
-Planned folders: `app/components/` for the sections, `app/data/` for the project, certificate and skill lists, and `app/assets/css/` for shared styles.
+Planned folders: `app/components/` for the sections, and `app/data/` for the project, certificate and skill lists.
 
 ## Setup
 
