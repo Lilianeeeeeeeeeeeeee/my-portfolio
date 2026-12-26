@@ -1,8 +1,16 @@
 <script setup>
 import { projects } from '~/data/projects'
 
-// The filter buttons. They only look right for now: "All" is the active one.
 const filters = ['All', 'Web', 'Design', 'School']
+
+// The button that is active now. The page starts with "All".
+const activeFilter = ref('All')
+
+// The projects to show. Vue makes this list again each time activeFilter changes.
+const shownProjects = computed(() => {
+  if (activeFilter.value === 'All') return projects
+  return projects.filter((project) => project.categories.includes(activeFilter.value))
+})
 </script>
 
 <template>
@@ -29,13 +37,16 @@ const filters = ['All', 'Web', 'Design', 'School']
         <h2 class="mt-3 font-serif text-h2">Selected work.</h2>
       </div>
 
-      <div class="flex flex-wrap items-start gap-2">
+      <!-- aria-pressed tells screen readers which button is active -->
+      <div role="group" aria-label="Filter projects" class="flex flex-wrap items-start gap-2">
         <button
           v-for="filter in filters"
           :key="filter"
           type="button"
-          class="rounded-pill px-3 py-1.5 text-small"
-          :class="filter === 'All' ? 'bg-inverse text-on-inverse' : 'border border-rule bg-page text-secondary hover:border-strong'"
+          :aria-pressed="filter === activeFilter"
+          class="rounded-pill border px-3 py-1.5 text-small"
+          :class="filter === activeFilter ? 'border-inverse bg-inverse text-on-inverse' : 'border-rule bg-page text-secondary hover:border-strong'"
+          @click="activeFilter = filter"
         >
           {{ filter }}
         </button>
@@ -44,7 +55,7 @@ const filters = ['All', 'Web', 'Design', 'School']
 
     <!-- Cards: one column on phones, two on tablets, three on laptops -->
     <div class="relative mt-heading grid items-start gap-gutter md:grid-cols-2 xl:grid-cols-3">
-      <ProjectCard v-for="project in projects" :key="project.title" v-reveal :project="project" />
+      <ProjectCard v-for="project in shownProjects" :key="project.title" v-reveal :project="project" />
     </div>
   </section>
 </template>
