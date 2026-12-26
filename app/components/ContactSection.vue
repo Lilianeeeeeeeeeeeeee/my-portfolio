@@ -13,16 +13,19 @@ const contactLinks = [
       <!-- Circle with a dashed ring, two dots and a sparkle, behind the panel (decoration) -->
       <div
         aria-hidden="true"
-        class="absolute -right-[5px] -top-[42px] flex size-[98px] items-center justify-center
+        class="pointer-events-none absolute -right-[5px] -top-[42px] flex size-[98px] items-center justify-center
                md:-right-[7px] md:-top-[64px] md:size-[148px] xl:-right-[32px] xl:-top-[101px] xl:size-[236px]
                2xl:-right-[49px] 2xl:-top-[144px] 2xl:size-[332px]"
       >
         <div class="size-[76px] rounded-pill bg-accent md:size-[116px] xl:size-[192px] 2xl:size-[260px]" />
-        <svg viewBox="0 0 332 332" class="absolute inset-0 size-full overflow-visible">
-          <circle cx="166" cy="166" r="165.5" fill="none" stroke-dasharray="5 7" vector-effect="non-scaling-stroke" class="stroke-strong" />
-        </svg>
-        <span class="absolute left-[9%] top-[21.3%] size-2 -translate-1/2 rounded-pill bg-primary xl:size-3" />
-        <span class="absolute left-[88.3%] top-[17.9%] size-2 -translate-1/2 rounded-pill bg-accent xl:size-3" />
+        <!-- The ring and its dots turn together, with the same animation as the ring in Home -->
+        <div class="animate-ring motion-reduce:animate-none absolute inset-0">
+          <svg viewBox="0 0 332 332" class="absolute inset-0 size-full overflow-visible">
+            <circle cx="166" cy="166" r="165.5" fill="none" stroke-dasharray="5 7" vector-effect="non-scaling-stroke" class="stroke-strong" />
+          </svg>
+          <span class="absolute left-[9%] top-[21.3%] size-2 -translate-1/2 rounded-pill bg-primary xl:size-3" />
+          <span class="absolute left-[88.3%] top-[17.9%] size-2 -translate-1/2 rounded-pill bg-accent xl:size-3" />
+        </div>
         <svg viewBox="0 0 26 26" class="absolute -left-10 top-[6px] size-[18px] fill-primary md:top-[28px] xl:-left-[70px] xl:top-[37px] xl:size-7 2xl:top-[79px]">
           <path d="M13 0C13.867 7.15 18.85 12.133 26 13C18.85 13.867 13.867 18.85 13 26C12.133 18.85 7.15 13.867 0 13C7.15 12.133 12.133 7.15 13 0Z" />
         </svg>

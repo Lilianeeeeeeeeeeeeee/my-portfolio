@@ -19,15 +19,18 @@ const shownProjects = computed(() => {
     <div
       v-reveal
       aria-hidden="true"
-      class="absolute right-0 top-[53.5px] flex size-[110px] translate-x-1/2 items-center justify-center
+      class="pointer-events-none absolute right-0 top-[53.5px] flex size-[110px] translate-x-1/2 items-center justify-center
              md:top-11 md:size-[188px] xl:top-[87px] xl:size-[184px] 2xl:top-[43px] 2xl:size-[328px]"
     >
       <div class="size-[84px] rounded-pill bg-accent md:size-[148px] xl:size-[132px] 2xl:size-[240px]" />
-      <svg viewBox="0 0 328 328" class="absolute inset-0 size-full overflow-visible">
-        <circle cx="164" cy="164" r="163.5" fill="none" stroke-dasharray="5 7" vector-effect="non-scaling-stroke" class="stroke-strong" />
-      </svg>
-      <span class="absolute left-[9%] top-[21.3%] size-2 -translate-1/2 rounded-pill bg-primary xl:size-3" />
-      <span class="absolute left-[6.7%] top-3/4 size-2 -translate-1/2 rounded-pill bg-accent xl:size-3" />
+      <!-- The ring and its dots turn together, with the same animation as the ring in Home -->
+      <div class="animate-ring motion-reduce:animate-none absolute inset-0">
+        <svg viewBox="0 0 328 328" class="absolute inset-0 size-full overflow-visible">
+          <circle cx="164" cy="164" r="163.5" fill="none" stroke-dasharray="5 7" vector-effect="non-scaling-stroke" class="stroke-strong" />
+        </svg>
+        <span class="absolute left-[9%] top-[21.3%] size-2 -translate-1/2 rounded-pill bg-primary xl:size-3" />
+        <span class="absolute left-[6.7%] top-3/4 size-2 -translate-1/2 rounded-pill bg-accent xl:size-3" />
+      </div>
     </div>
 
     <!-- Title, with the filter buttons below it, or on the right on laptops -->
