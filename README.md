@@ -4,7 +4,7 @@ Personal portfolio website of Lhyzl Jhyn T. Dooma, a BSIT III student at Caraga 
 
 **Status:** in progress. The project is set up, but the pages are not built yet.
 
-**Live site:** planned
+**Live site:** https://lhyzldooma.vercel.app/
 
 ## Planned features
 
@@ -25,7 +25,7 @@ None of these are finished yet.
 | HTML, CSS, JavaScript | Structure, styles and features | In use as the site is built |
 | Tailwind CSS | Styling with my own colours, fonts and spacing | Set up |
 | Git and GitHub | Saving and sharing the code | In use |
-| Vercel | Hosting the live site | Planned |
+| Vercel | Hosting the live site | In use |
 
 ## Folder structure
 
