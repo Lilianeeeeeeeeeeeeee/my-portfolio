@@ -46,6 +46,7 @@ my-portfolio/
 │   ├── figures/           (site map and wireframes)
 │   ├── mockups/           (full-colour designs, light and dark)
 │   ├── screenshots/       (pictures of the finished site)
+│   ├── DOOMA_LhyzlJhyn_IT110_Documentation.pdf  (technical documentation)
 │   ├── issues-log.md      (problems and how I fixed them)
 │   ├── references.md      (sources I used)
 │   ├── requirements.md    (what the site must do)
@@ -97,6 +98,10 @@ The site is hosted on Vercel, which is connected to this GitHub repo.
 ## Testing
 
 The test results, including browsers and Lighthouse scores, are in [docs/test-cases.md](docs/test-cases.md). It also lists the tests that are not done yet.
+
+## Documentation
+
+The full technical documentation is in [docs/DOOMA_LhyzlJhyn_IT110_Documentation.pdf](docs/DOOMA_LhyzlJhyn_IT110_Documentation.pdf). It explains the requirements, design, development, deployment and testing.
 
 ## Credits
 
