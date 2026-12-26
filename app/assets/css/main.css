@@ -189,6 +189,16 @@
     }
   }
 
+  /* Header, once when the page loads: starts see-through and 8px higher, ends at its normal place */
+  --animate-header: header-in 0.4s ease-out;
+
+  @keyframes header-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
   /* Screen sizes: 576, 768, 992, 1200 and 1600 px */
   --breakpoint-*: initial;
   --breakpoint-sm: 36rem;

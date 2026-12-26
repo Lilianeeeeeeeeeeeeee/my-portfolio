@@ -44,9 +44,10 @@ onMounted(() => {
     The header sits on top of the dark part of Home.
     On laptops its text grows with the screen, like Home. Sizes in "em"
     follow the text size, so the whole header grows with it.
+    "motion-safe" means: only move for visitors who did not ask for reduced motion.
   -->
   <header
-    class="inset-x-0 top-0 z-10 flex items-center justify-between px-side py-3 font-ui text-ui
+    class="motion-safe:animate-header inset-x-0 top-0 z-10 flex items-center justify-between px-side py-3 font-ui text-ui
            xl:grid xl:grid-cols-[1fr_auto_1fr] xl:px-[calc(50%-45em)] xl:py-[1em] xl:text-stage"
     :class="isOpen ? 'fixed bg-page' : 'absolute'"
     @focusout="closeIfFocusLeaves"
@@ -67,7 +68,7 @@ onMounted(() => {
           <!-- Home is highlighted, because the header is only seen on Home -->
           <a
             :href="link.to"
-            class="block rounded-pill px-[1.25em] py-[0.75em] leading-none hover:text-primary"
+            class="block rounded-pill px-[1.25em] py-[0.75em] leading-none transition-colors duration-200 hover:bg-rule hover:text-primary focus-visible:bg-rule focus-visible:text-primary"
             :class="link.to === '#home' ? 'bg-rule text-primary' : 'text-secondary'"
           >
             {{ link.name }}
@@ -81,10 +82,10 @@ onMounted(() => {
 
       <a
         href="#contact"
-        class="flex items-center gap-[0.5em] whitespace-nowrap rounded-pill bg-alabaster px-[1.375em] py-[0.875em] leading-none text-onyx hover:bg-accent hover:text-on-accent focus-visible:outline-alabaster"
+        class="group flex items-center gap-[0.5em] whitespace-nowrap rounded-pill bg-alabaster px-[1.375em] py-[0.875em] leading-none text-onyx hover:bg-accent hover:text-on-accent focus-visible:outline-alabaster transition duration-200 motion-safe:active:scale-95"
       >
         Say hello
-        <img src="/images/icons/arrow-up-right.svg" alt="" width="16" height="16" class="size-[1em]">
+        <img src="/images/icons/arrow-up-right.svg" alt="" width="16" height="16" class="size-[1em] transition duration-200 motion-safe:group-hover:translate-x-[3px] motion-safe:group-hover:-translate-y-[3px]">
       </a>
     </div>
 
@@ -95,7 +96,7 @@ onMounted(() => {
       aria-label="Menu"
       aria-controls="mobile-menu"
       :aria-expanded="isOpen"
-      class="flex size-11 items-center justify-center rounded-pill xl:hidden"
+      class="flex size-11 items-center justify-center rounded-pill transition duration-200 motion-safe:active:scale-95 xl:hidden"
       :class="isOpen ? 'bg-inverse' : 'bg-alabaster focus-visible:outline-alabaster'"
       @click="setMenu(!isOpen)"
     >
