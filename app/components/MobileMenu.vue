@@ -14,7 +14,7 @@ const { isDark } = useTheme()
         <li v-for="link in links" :key="link.to">
           <a
             :href="link.to"
-            class="block rounded-card px-5 py-3.5 font-serif text-h3 hover:bg-rule focus-visible:-outline-offset-2"
+            class="block rounded-card px-5 py-3 font-serif text-[20px] leading-[1.2] hover:bg-rule focus-visible:-outline-offset-2"
             :class="{ 'bg-rule': link.to === '#home' }"
             @click="$emit('close')"
           >
