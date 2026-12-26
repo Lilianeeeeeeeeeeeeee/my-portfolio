@@ -40,7 +40,6 @@ const fieldStyle = 'mt-2 block w-full rounded-input border border-rule bg-page p
           <p class="text-lead text-secondary">
             Have a project, internship or question? Send a message and I’ll reply within a few days.
           </p>
-          <a href="mailto:lhyzljhyn.dooma@carsu.edu.ph" class="text-lead text-link underline wrap-anywhere">lhyzljhyn.dooma@carsu.edu.ph</a>
 
           <ul class="flex flex-wrap gap-2">
             <li v-for="item in contactLinks" :key="item.name">
