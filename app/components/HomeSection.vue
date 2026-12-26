@@ -91,9 +91,12 @@ const letterAngle = 360 / badgeLetters.length
                  md:top-[90px] md:size-[420px] xl:top-[36.25em] xl:size-[35em] dark:border-accent"
         />
 
+        <!-- The browser picks the smallest photo that still looks sharp: "sizes" says how wide it shows on each screen -->
         <img
           v-reveal
           src="/images/portrait.webp"
+          srcset="/images/portrait-480.webp 480w, /images/portrait-820.webp 820w, /images/portrait.webp 1092w"
+          sizes="(min-width: 75rem) clamp(410px, 28.4vw, 546px), (min-width: 48rem) 410px, 273px"
           alt="Portrait of Lhyzl Jhyn Dooma"
           width="1092"
           height="1638"
