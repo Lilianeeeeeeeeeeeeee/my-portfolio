@@ -26,6 +26,10 @@ Thumbs.db
 # Vercel
 .vercel
 
+# Working notes, kept on my computer only
+/ai/
+/CLAUDE.md
+
 # Local env files
 .env
 .env.*
