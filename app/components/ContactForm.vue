@@ -70,11 +70,11 @@ const borderStyle = (error) => (error ? 'border-error inset-ring-1 inset-ring-er
     <p class="text-secondary">I’ll reply to your email within a few days.</p>
     <button
       type="button"
-      class="flex items-center gap-2 rounded-pill border border-strong px-6 py-3.5 font-ui text-ui hover:bg-inverse hover:text-on-inverse"
+      class="group lift flex items-center gap-2 rounded-pill border border-strong px-6 py-3.5 font-ui text-ui hover:bg-inverse hover:text-on-inverse"
       @click="status = 'ready'"
     >
       Send another
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="arrow size-4">
         <path d="M4.667 11.333 11.333 4.667M11.333 10.667V4.667H5.333" />
       </svg>
     </button>
@@ -140,10 +140,10 @@ const borderStyle = (error) => (error ? 'border-error inset-ring-1 inset-ring-er
 
     <button
       type="submit"
-      class="flex w-full items-center justify-center gap-2 rounded-pill bg-inverse px-6 py-3.5 font-ui text-ui text-on-inverse hover:bg-accent hover:text-on-accent xl:w-auto"
+      class="group lift flex w-full items-center justify-center gap-2 rounded-pill bg-inverse px-6 py-3.5 font-ui text-ui text-on-inverse hover:bg-accent hover:text-on-accent xl:w-auto"
     >
       {{ status === 'sending' ? 'Sending…' : 'Send message' }}
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="arrow size-4">
         <path d="M4.667 11.333 11.333 4.667M11.333 10.667V4.667H5.333" />
       </svg>
     </button>

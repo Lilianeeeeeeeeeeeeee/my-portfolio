@@ -24,6 +24,7 @@
   --strong: #0A0A0A;      /* strong lines */
   --focus: #3F5263;       /* keyboard focus outline */
   --error: #B3261E;       /* form errors */
+  --shade: rgb(10 10 10 / 0.2);  /* shadow under a lifted item */
 }
 
 /* Same names, dark values */
@@ -46,6 +47,7 @@
   --strong: #E5E4E2;
   --focus: #8FA3B3;
   --error: #F2B8B5;
+  --shade: rgb(0 0 0 / 0.6);
 }
 
 /* ---------- 2. Sizes: phone first, then bigger screens ---------- */
@@ -180,6 +182,7 @@
   --radius-pill: 999px;
   --shadow-*: initial;
   --shadow-float: 0 12px 32px rgb(10 10 10 / 0.10), 0 2px 6px rgb(10 10 10 / 0.06);
+  --shadow-lift: 0 12px 28px var(--shade), 0 3px 8px var(--shade); /* a bit stronger, for hover */
 
   /* Slow turns on Home: animate-ring and animate-badge ("reverse" goes the other way) */
   --animate-ring: turn 80s linear infinite;
@@ -241,4 +244,42 @@
     outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
+}
+
+/* ---------- 5. Effects for everything clickable ---------- */
+/*
+  "hover:" only works with a mouse, so touch screens only get the tap effect.
+  "motion-safe:" means: only move for visitors who did not ask for reduced motion.
+*/
+
+/* Every clickable item: changes take 0.2 seconds, and it shrinks a little while pressed */
+@utility press {
+  @apply cursor-pointer transition duration-200 ease-out motion-safe:active:scale-97 active:duration-100;
+}
+
+/* Buttons and clickable cards: also move up 3px with a stronger shadow */
+@utility lift {
+  @apply press hover:shadow-lift focus-visible:shadow-lift motion-safe:hover:-translate-y-[3px] motion-safe:focus-visible:-translate-y-[3px];
+
+  /* Fills the 3px gap below the lifted item, so it doesn't shake when the mouse is on its bottom edge */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 4px;
+    }
+  }
+}
+
+/* Text links: an underline fades in */
+@utility line-link {
+  @apply press underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-current focus-visible:decoration-current;
+}
+
+/* The arrow inside a link or button with class="group": moves 3px up and to the right */
+@utility arrow {
+  @apply transition duration-200 ease-out
+         motion-safe:group-hover:translate-x-[3px] motion-safe:group-hover:-translate-y-[3px]
+         motion-safe:group-focus-visible:translate-x-[3px] motion-safe:group-focus-visible:-translate-y-[3px];
 }

@@ -54,7 +54,7 @@ const letterAngle = 360 / badgeLetters.length
         </p>
         <a
           href="#projects"
-          class="mt-4 w-full rounded-pill bg-alabaster px-6 py-3.5 font-ui text-ui text-onyx hover:bg-accent hover:text-on-accent focus-visible:outline-alabaster
+          class="lift mt-4 w-full rounded-pill bg-alabaster px-6 py-3.5 font-ui text-ui text-onyx hover:bg-accent hover:text-on-accent focus-visible:outline-alabaster
                  md:w-auto xl:mt-[1.25em] xl:px-[1.375em] xl:py-[0.875em] xl:text-[1em]"
         >
           See my projects
@@ -190,7 +190,7 @@ const letterAngle = 360 / badgeLetters.length
 
 /* White card. On laptops it floats at its own place on the stage. */
 .home-card {
-  @apply rounded-card border border-rule bg-surface text-primary transition-colors duration-150 hover:border-strong focus-visible:-outline-offset-4
+  @apply lift rounded-card border border-rule bg-surface text-primary hover:border-strong focus-visible:-outline-offset-4
          xl:absolute xl:rounded-[1.25em] xl:shadow-float;
 }
 

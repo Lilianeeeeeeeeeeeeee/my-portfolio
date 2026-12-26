@@ -14,7 +14,7 @@ const { isDark } = useTheme()
         <li v-for="link in links" :key="link.to">
           <a
             :href="link.to"
-            class="block rounded-card px-5 py-3 font-serif text-[20px] leading-[1.2] transition-colors duration-200 hover:bg-rule focus-visible:bg-rule focus-visible:-outline-offset-2"
+            class="line-link block rounded-card px-5 py-3 font-serif text-[20px] leading-[1.2] hover:bg-rule focus-visible:bg-rule focus-visible:-outline-offset-2"
             :class="{ 'bg-rule': link.to === activeSection }"
             :aria-current="link.to === activeSection ? 'location' : undefined"
             @click="$emit('close')"
@@ -33,12 +33,12 @@ const { isDark } = useTheme()
 
       <a
         href="#contact"
-        class="group flex items-center justify-center gap-2 rounded-pill bg-inverse px-6 py-3.5 text-on-inverse hover:bg-accent hover:text-on-accent transition duration-200 motion-safe:active:scale-95"
+        class="group lift flex items-center justify-center gap-2 rounded-pill bg-inverse px-6 py-3.5 text-on-inverse hover:bg-accent hover:text-on-accent"
         @click="$emit('close')"
       >
         Say hello
-        <img src="/images/icons/arrow-up-right-light.svg" alt="" width="16" height="16" class="transition duration-200 motion-safe:group-hover:translate-x-[3px] motion-safe:group-hover:-translate-y-[3px] dark:hidden">
-        <img src="/images/icons/arrow-up-right.svg" alt="" width="16" height="16" class="hidden transition duration-200 motion-safe:group-hover:translate-x-[3px] motion-safe:group-hover:-translate-y-[3px] dark:block">
+        <img src="/images/icons/arrow-up-right-light.svg" alt="" width="16" height="16" class="arrow dark:hidden">
+        <img src="/images/icons/arrow-up-right.svg" alt="" width="16" height="16" class="hidden arrow dark:block">
       </a>
     </div>
   </div>

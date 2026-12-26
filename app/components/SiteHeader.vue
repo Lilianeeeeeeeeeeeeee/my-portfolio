@@ -58,7 +58,7 @@ onMounted(() => {
   >
     <a
       href="#home"
-      class="justify-self-start whitespace-nowrap font-serif text-[22px] leading-[1.2] xl:text-[1.875em]"
+      class="line-link justify-self-start whitespace-nowrap font-serif text-[22px] leading-[1.2] xl:text-[1.875em]"
       :class="isOpen ? 'text-primary' : 'text-alabaster focus-visible:outline-alabaster'"
       @click="setMenu(false)"
     >
@@ -71,7 +71,7 @@ onMounted(() => {
         <li v-for="link in links" :key="link.to">
           <a
             :href="link.to"
-            class="block rounded-pill px-[1.25em] py-[0.75em] leading-none transition-colors duration-200 hover:bg-rule hover:text-primary focus-visible:bg-rule focus-visible:text-primary"
+            class="line-link block rounded-pill px-[1.25em] py-[0.75em] leading-none hover:bg-rule hover:text-primary focus-visible:bg-rule focus-visible:text-primary"
             :class="link.to === activeSection ? 'bg-rule text-primary' : 'text-secondary'"
             :aria-current="link.to === activeSection ? 'location' : undefined"
           >
@@ -86,10 +86,10 @@ onMounted(() => {
 
       <a
         href="#contact"
-        class="group flex items-center gap-[0.5em] whitespace-nowrap rounded-pill bg-alabaster px-[1.375em] py-[0.875em] leading-none text-onyx hover:bg-accent hover:text-on-accent focus-visible:outline-alabaster transition duration-200 motion-safe:active:scale-95"
+        class="group lift flex items-center gap-[0.5em] whitespace-nowrap rounded-pill bg-alabaster px-[1.375em] py-[0.875em] leading-none text-onyx hover:bg-accent hover:text-on-accent focus-visible:outline-alabaster"
       >
         Say hello
-        <img src="/images/icons/arrow-up-right.svg" alt="" width="16" height="16" class="size-[1em] transition duration-200 motion-safe:group-hover:translate-x-[3px] motion-safe:group-hover:-translate-y-[3px]">
+        <img src="/images/icons/arrow-up-right.svg" alt="" width="16" height="16" class="size-[1em] arrow">
       </a>
     </div>
 
@@ -100,7 +100,7 @@ onMounted(() => {
       aria-label="Menu"
       aria-controls="mobile-menu"
       :aria-expanded="isOpen"
-      class="flex size-11 items-center justify-center rounded-pill transition duration-200 motion-safe:active:scale-95 xl:hidden"
+      class="lift flex size-11 items-center justify-center rounded-pill xl:hidden"
       :class="isOpen ? 'bg-inverse' : 'bg-alabaster focus-visible:outline-alabaster'"
       @click="setMenu(!isOpen)"
     >

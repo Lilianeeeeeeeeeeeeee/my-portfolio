@@ -30,11 +30,11 @@ defineProps({ certification: Object })
         :href="certification.link"
         target="_blank"
         rel="noopener noreferrer"
-        class="-my-3.5 flex items-center gap-1.5 py-3.5 font-ui text-ui text-link"
+        class="group press -my-3.5 flex items-center gap-1.5 py-3.5 font-ui text-ui text-link hover:text-primary focus-visible:text-primary"
       >
-        <span class="underline">Verify</span>
+        <span class="underline decoration-1 group-hover:decoration-2 group-focus-visible:decoration-2">Verify</span>
         <span class="sr-only">{{ certification.title }} (opens in a new tab)</span>
-        <svg viewBox="0 0 16 16" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-3.5 stroke-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="arrow size-3.5">
           <path d="M4.667 11.333 11.333 4.667M11.333 10.667V4.667H5.333" stroke-width="1.333" />
         </svg>
       </a>

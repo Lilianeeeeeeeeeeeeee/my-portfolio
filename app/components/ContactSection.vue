@@ -43,11 +43,11 @@ const contactLinks = [
                 :href="item.link"
                 :target="item.newTab ? '_blank' : undefined"
                 rel="noopener noreferrer"
-                class="flex items-center gap-2 rounded-pill border border-strong px-4 py-2.5 font-ui text-ui hover:bg-inverse hover:text-on-inverse xl:px-[18px]"
+                class="group lift flex items-center gap-2 rounded-pill border border-strong px-4 py-2.5 font-ui text-ui hover:bg-inverse hover:text-on-inverse xl:px-[18px]"
               >
                 {{ item.name }}
                 <span v-if="item.newTab" class="sr-only">(opens in a new tab)</span>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="arrow size-4">
                   <path d="M4.667 11.333 11.333 4.667M11.333 10.667V4.667H5.333" />
                 </svg>
               </a>

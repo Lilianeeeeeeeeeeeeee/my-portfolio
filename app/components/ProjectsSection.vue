@@ -44,7 +44,7 @@ const shownProjects = computed(() => {
           :key="filter"
           type="button"
           :aria-pressed="filter === activeFilter"
-          class="rounded-pill border px-3 py-1.5 text-small"
+          class="lift rounded-pill border px-3 py-1.5 text-small"
           :class="filter === activeFilter ? 'border-inverse bg-inverse text-on-inverse' : 'border-rule bg-page text-secondary hover:border-strong'"
           @click="activeFilter = filter"
         >

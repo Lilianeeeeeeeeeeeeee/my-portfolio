@@ -1,3 +1,8 @@
+<script setup>
+// iPhones only show the tap effect if the page listens for touches, so this listens and does nothing else
+onMounted(() => document.addEventListener('touchstart', () => {}, { passive: true }))
+</script>
+
 <template>
   <div>
     <NuxtRouteAnnouncer />

@@ -11,6 +11,6 @@
     </p>
 
     <!-- The extra padding makes the link easier to tap. The negative margin keeps the layout the same. -->
-    <a href="#home" class="-my-3.5 py-3.5 font-ui text-ui hover:underline">Back to top</a>
+    <a href="#home" class="line-link -my-3.5 py-3.5 font-ui text-ui">Back to top</a>
   </footer>
 </template>
