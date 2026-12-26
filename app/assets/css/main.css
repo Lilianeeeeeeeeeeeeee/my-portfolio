@@ -179,6 +179,16 @@
   --shadow-*: initial;
   --shadow-float: 0 12px 32px rgb(10 10 10 / 0.10), 0 2px 6px rgb(10 10 10 / 0.06);
 
+  /* Slow turns on Home: animate-ring and animate-badge ("reverse" goes the other way) */
+  --animate-ring: turn 80s linear infinite;
+  --animate-badge: turn 40s linear infinite reverse;
+
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   /* Screen sizes: 576, 768, 992, 1200 and 1600 px */
   --breakpoint-*: initial;
   --breakpoint-sm: 36rem;

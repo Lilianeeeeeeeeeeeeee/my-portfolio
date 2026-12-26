@@ -63,11 +63,11 @@ const letterAngle = 360 / badgeLetters.length
 
       <!-- Photo with the circle, ring and badge. It ignores clicks, so it can't block the button above it. -->
       <div class="pointer-events-none relative h-[343px] overflow-hidden md:h-[530px] xl:static xl:overflow-visible">
-        <!-- Dashed ring with three dots (decoration) -->
+        <!-- Dashed ring with three dots (decoration). It stays still for visitors who prefer less motion. -->
         <svg
           viewBox="0 0 656 656"
           aria-hidden="true"
-          class="absolute left-1/2 top-[41px] size-[324px] -translate-x-1/2 overflow-visible md:top-[54px] md:size-[492px] xl:top-[33.25em] xl:size-[41em]"
+          class="animate-ring motion-reduce:animate-none absolute left-1/2 top-[41px] size-[324px] -translate-x-1/2 overflow-visible md:top-[54px] md:size-[492px] xl:top-[33.25em] xl:size-[41em]"
         >
           <circle cx="328" cy="328" r="327.5" fill="none" stroke-dasharray="5 7" vector-effect="non-scaling-stroke" class="stroke-strong" />
           <circle cx="20" cy="216" r="6.5" class="fill-primary" />
@@ -97,11 +97,11 @@ const letterAngle = 360 / badgeLetters.length
           class="absolute left-1/2 top-2 h-[335px] w-[273px] -translate-x-1/2 object-cover md:h-[502px] md:w-[410px] xl:top-[25.8em] xl:h-[41.8em] xl:w-[34.125em]"
         >
 
-        <!-- Round text badge (decoration) -->
+        <!-- Round text badge (decoration). It turns the other way. -->
         <svg
           viewBox="0 0 128 128"
           aria-hidden="true"
-          class="absolute right-2.5 top-[5px] size-[70px] md:right-9 md:top-[38px] md:size-[109px] xl:right-[max(8.875em,61em-50vw)] xl:top-[12.5em] xl:size-[8em]"
+          class="animate-badge motion-reduce:animate-none absolute right-2.5 top-[5px] size-[70px] md:right-9 md:top-[38px] md:size-[109px] xl:right-[max(8.875em,61em-50vw)] xl:top-[12.5em] xl:size-[8em]"
         >
           <text
             v-for="(letter, index) in badgeLetters"
