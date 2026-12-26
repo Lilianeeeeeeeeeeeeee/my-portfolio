@@ -62,6 +62,7 @@
   --space-heading: 40px;  /* heading to content */
   --space-card: 20px;     /* inside a card */
   --space-gutter: 16px;   /* between cards */
+  --space-header: 68px;   /* height of the header */
 }
 
 /* Tablet */
@@ -94,6 +95,7 @@
     --space-section: 120px;
     --space-heading: 56px;
     --space-card: 32px;
+    --space-header: clamp(63px, 100vw * 5.25 / 120, 84px); /* grows with the screen */
   }
 }
 
@@ -210,6 +212,26 @@
 
 /* ---------- 4. Basic styles for every page ---------- */
 @layer base {
+  /* Links stop below the header, so it never covers a section */
+  html {
+    scroll-padding-top: var(--space-header);
+  }
+
+  /* Only for visitors who did not ask for reduced motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Waiting to fade in, see plugins/reveal.js. Printed pages always show everything. */
+    @media screen {
+      .reveal-wait {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+    }
+  }
+
   body {
     @apply bg-page font-sans text-body text-primary;
   }

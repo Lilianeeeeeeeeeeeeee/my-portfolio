@@ -9,6 +9,9 @@ const links = [
   { name: 'Contact', to: '#contact' }
 ]
 
+// The section the visitor is in, to highlight its link
+const activeSection = useActiveSection(links)
+
 // The mobile menu starts closed
 const isOpen = ref(false)
 const menuButton = ref(null)
@@ -41,15 +44,16 @@ onMounted(() => {
 
 <template>
   <!--
-    The header sits on top of the dark part of Home.
+    The header stays at the top while the page scrolls. Its solid black background
+    looks the same as the top of Home, and keeps the text easy to read further down.
     On laptops its text grows with the screen, like Home. Sizes in "em"
     follow the text size, so the whole header grows with it.
     "motion-safe" means: only move for visitors who did not ask for reduced motion.
   -->
   <header
-    class="motion-safe:animate-header inset-x-0 top-0 z-10 flex items-center justify-between px-side py-3 font-ui text-ui
+    class="motion-safe:animate-header fixed inset-x-0 top-0 z-10 flex items-center justify-between px-side py-3 font-ui text-ui
            xl:grid xl:grid-cols-[1fr_auto_1fr] xl:px-[calc(50%-45em)] xl:py-[1em] xl:text-stage"
-    :class="isOpen ? 'fixed bg-page' : 'absolute'"
+    :class="isOpen ? 'bg-page' : 'bg-onyx'"
     @focusout="closeIfFocusLeaves"
   >
     <a
@@ -65,11 +69,11 @@ onMounted(() => {
     <nav aria-label="Main" class="hidden xl:block">
       <ul class="flex gap-[0.25em] rounded-pill border border-rule bg-surface p-[0.3125em]">
         <li v-for="link in links" :key="link.to">
-          <!-- Home is highlighted, because the header is only seen on Home -->
           <a
             :href="link.to"
             class="block rounded-pill px-[1.25em] py-[0.75em] leading-none transition-colors duration-200 hover:bg-rule hover:text-primary focus-visible:bg-rule focus-visible:text-primary"
-            :class="link.to === '#home' ? 'bg-rule text-primary' : 'text-secondary'"
+            :class="link.to === activeSection ? 'bg-rule text-primary' : 'text-secondary'"
+            :aria-current="link.to === activeSection ? 'location' : undefined"
           >
             {{ link.name }}
           </a>
@@ -107,6 +111,6 @@ onMounted(() => {
       <img v-else src="/images/icons/menu.svg" alt="" width="20" height="20">
     </button>
 
-    <MobileMenu id="mobile-menu" :links="links" class="xl:hidden" :class="{ hidden: !isOpen }" @close="setMenu(false)" />
+    <MobileMenu id="mobile-menu" :links="links" :active-section="activeSection" class="xl:hidden" :class="{ hidden: !isOpen }" @close="setMenu(false)" />
   </header>
 </template>

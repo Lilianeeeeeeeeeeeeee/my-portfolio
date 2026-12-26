@@ -1,6 +1,6 @@
 <script setup>
-// The links come from the header. "close" tells the header that a link was tapped.
-defineProps({ links: Array })
+// The links and the current section come from the header. "close" tells the header that a link was tapped.
+defineProps({ links: Array, activeSection: String })
 defineEmits(['close'])
 
 const { isDark } = useTheme()
@@ -15,7 +15,8 @@ const { isDark } = useTheme()
           <a
             :href="link.to"
             class="block rounded-card px-5 py-3 font-serif text-[20px] leading-[1.2] transition-colors duration-200 hover:bg-rule focus-visible:bg-rule focus-visible:-outline-offset-2"
-            :class="{ 'bg-rule': link.to === '#home' }"
+            :class="{ 'bg-rule': link.to === activeSection }"
+            :aria-current="link.to === activeSection ? 'location' : undefined"
             @click="$emit('close')"
           >
             {{ link.name }}

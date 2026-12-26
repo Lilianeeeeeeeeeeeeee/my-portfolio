@@ -14,7 +14,7 @@ const facts = [
   -->
   <section id="about" class="relative overflow-hidden border-t border-rule px-side py-section">
     <!-- Dashed ring with two dots and a sparkle (decoration, phone and tablet only) -->
-    <div aria-hidden="true" class="absolute -right-[42px] top-[62.5px] size-[92px] md:-right-[58px] md:top-[52px] md:size-[156px] xl:hidden">
+    <div v-reveal aria-hidden="true" class="absolute -right-[42px] top-[62.5px] size-[92px] md:-right-[58px] md:top-[52px] md:size-[156px] xl:hidden">
       <svg viewBox="0 0 156 156" class="size-full overflow-visible">
         <circle cx="78" cy="78" r="77.5" fill="none" stroke-dasharray="5 7" vector-effect="non-scaling-stroke" class="stroke-strong" />
       </svg>
@@ -24,7 +24,7 @@ const facts = [
       <img src="/images/icons/sparkle-light.svg" alt="" width="26" height="26" class="absolute left-1.5 top-1/2 hidden size-[18px] -translate-y-1/2 md:left-[26px] md:size-6 dark:block">
     </div>
 
-    <div class="grid gap-10 xl:grid-cols-[40.4%_1fr] xl:gap-24">
+    <div v-reveal class="grid gap-10 xl:grid-cols-[40.4%_1fr] xl:gap-24">
       <div class="flex flex-col gap-10 xl:gap-0">
         <p class="font-ui text-label uppercase text-meta">About</p>
         <h2 class="font-serif text-h2 xl:mt-3">A little about me.</h2>
@@ -60,6 +60,7 @@ const facts = [
       <div
         v-for="fact in facts"
         :key="fact.label"
+        v-reveal
         class="flex flex-col gap-3.5 rounded-card border border-rule bg-surface p-5 xl:p-6"
       >
         <dt class="font-ui text-label uppercase text-meta">{{ fact.label }}</dt>
