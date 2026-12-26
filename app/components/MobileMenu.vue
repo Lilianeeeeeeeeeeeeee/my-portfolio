@@ -14,7 +14,7 @@ const { isDark } = useTheme()
         <li v-for="link in links" :key="link.to">
           <a
             :href="link.to"
-            class="line-link block rounded-card px-5 py-3 font-serif text-[20px] leading-[1.2] hover:bg-rule focus-visible:bg-rule focus-visible:-outline-offset-2"
+            class="block rounded-card px-5 py-3 font-serif text-[20px] leading-[1.2] transition-colors duration-200 hover:bg-rule active:bg-rule focus-visible:bg-rule focus-visible:-outline-offset-2"
             :class="{ 'bg-rule': link.to === activeSection }"
             :aria-current="link.to === activeSection ? 'location' : undefined"
             @click="$emit('close')"

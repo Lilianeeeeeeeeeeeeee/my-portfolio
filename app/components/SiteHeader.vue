@@ -71,7 +71,7 @@ onMounted(() => {
         <li v-for="link in links" :key="link.to">
           <a
             :href="link.to"
-            class="line-link block rounded-pill px-[1.25em] py-[0.75em] leading-none hover:bg-rule hover:text-primary focus-visible:bg-rule focus-visible:text-primary"
+            class="block rounded-pill px-[1.25em] py-[0.75em] leading-none transition-colors duration-200 hover:bg-rule hover:text-primary active:bg-rule active:text-primary focus-visible:bg-rule focus-visible:text-primary"
             :class="link.to === activeSection ? 'bg-rule text-primary' : 'text-secondary'"
             :aria-current="link.to === activeSection ? 'location' : undefined"
           >

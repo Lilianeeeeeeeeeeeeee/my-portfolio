@@ -329,7 +329,7 @@
   @apply press rise hover:shadow-lift focus-visible:shadow-lift motion-safe:focus-visible:-translate-y-[3px];
 }
 
-/* Text links: an underline fades in */
+/* Text links: an underline fades in. Not for menu links: they only use their soft pill. */
 @utility line-link {
   @apply press underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-current focus-visible:decoration-current;
 }
