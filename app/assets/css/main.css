@@ -4,6 +4,48 @@
 /* dark: classes work inside anything with class="dark" */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------- Stand-in fonts ---------- */
+/*
+  These show for a moment while my own fonts load. They are normal computer fonts, resized
+  to take up the same space as mine, so the text doesn't jump when my fonts arrive.
+*/
+@font-face {
+  font-family: "DM Serif stand-in"; /* for DM Serif Display */
+  src: local("Georgia");
+  size-adjust: 97.5%;
+  ascent-override: 106.2%;
+  descent-override: 34.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "DM Serif stand-in";
+  font-style: italic;
+  src: local("Georgia Italic");
+  size-adjust: 93.9%;
+  ascent-override: 110.3%;
+  descent-override: 35.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter stand-in";
+  src: local("Arial");
+  size-adjust: 106.2%;
+  ascent-override: 91.2%;
+  descent-override: 22.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Poppins stand-in";
+  src: local("Arial");
+  size-adjust: 112.8%;
+  ascent-override: 93.1%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+
 /* ---------- 1. Colours: light is the default ---------- */
 :root {
   color-scheme: light;
@@ -140,9 +182,9 @@
   --color-alabaster: #E5E4E2;
 
   /* Fonts: font-serif for headings, font-ui for buttons, font-sans for reading */
-  --font-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
-  --font-ui: "Poppins", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "DM Serif Display", "DM Serif stand-in", Georgia, "Times New Roman", serif;
+  --font-ui: "Poppins", "Poppins stand-in", system-ui, sans-serif;
+  --font-sans: "Inter", "Inter stand-in", system-ui, sans-serif;
 
   /* Text sizes, such as text-hero and text-body */
   --text-*: initial;
