@@ -282,7 +282,6 @@
     @media screen {
       .reveal-wait {
         opacity: 0;
-        transform: translateY(16px);
       }
     }
   }

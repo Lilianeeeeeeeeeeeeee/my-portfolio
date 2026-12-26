@@ -41,11 +41,12 @@ const letterAngle = 360 / badgeLetters.length
     Laptop and desktop (xl): everything has a fixed place on a stage.
     The stage is measured in "em", so it all grows with the screen.
     It fades in once when the page loads. The background is there right away.
+    "v-reveal" fades the text, photo and cards in again when the visitor scrolls back to them.
   -->
   <section id="home" class="home relative overflow-hidden">
     <div class="motion-safe:animate-home relative pt-[68px] xl:left-1/2 xl:h-[67.5em] xl:w-[120em] xl:-translate-x-1/2 xl:pt-0 xl:text-stage">
       <!-- Heading, welcome text and button -->
-      <div class="flex flex-col items-center px-side pb-6 pt-8 text-center text-alabaster xl:absolute xl:inset-x-0 xl:top-[5.5em] xl:p-0">
+      <div v-reveal class="flex flex-col items-center px-side pb-6 pt-8 text-center text-alabaster xl:absolute xl:inset-x-0 xl:top-[5.5em] xl:p-0">
         <h1 class="font-serif text-hero xl:text-[7em]">
           <span class="block">Hi, I’m Lhyzl Jhyn T. Dooma.</span>
           <span class="mt-4 block italic xl:-mt-[0.036em]">I design screens people use.</span>
@@ -85,11 +86,13 @@ const letterAngle = 360 / badgeLetters.length
 
         <!-- Circle behind the photo (decoration) -->
         <div
+          v-reveal
           class="absolute left-1/2 top-[63px] size-[280px] -translate-x-1/2 rounded-pill border-2 border-alabaster bg-accent
                  md:top-[90px] md:size-[420px] xl:top-[36.25em] xl:size-[35em] dark:border-accent"
         />
 
         <img
+          v-reveal
           src="/images/portrait.webp"
           alt="Portrait of Lhyzl Jhyn Dooma"
           width="1092"
@@ -139,14 +142,14 @@ const letterAngle = 360 / badgeLetters.length
 
       <!-- Cards: one column on phones, two on tablets, tilted around the photo on laptops -->
       <div class="grid items-start gap-3 px-side pb-10 pt-6 md:grid-cols-2 md:pb-14 xl:contents">
-        <a href="#about" class="home-card flex flex-col gap-3.5 p-5 xl:left-[15.35em] xl:top-[23.6em] xl:w-[17.5em] xl:-rotate-3 xl:gap-[0.625em] xl:px-[1.75em] xl:py-[1.625em]">
+        <a v-reveal href="#about" class="home-card flex flex-col gap-3.5 p-5 xl:left-[15.35em] xl:top-[23.6em] xl:w-[17.5em] xl:-rotate-3 xl:gap-[0.625em] xl:px-[1.75em] xl:py-[1.625em]">
           <img src="/images/icons/sparkle.svg" alt="" width="26" height="26" class="hidden size-[1.625em] xl:block xl:dark:hidden">
           <img src="/images/icons/sparkle-light.svg" alt="" width="26" height="26" class="hidden size-[1.625em] xl:dark:block">
           <span class="font-serif text-h3 xl:text-[1.875em]">Design with intent.</span>
           <span class="text-small text-secondary xl:text-[0.875em]">Wireframes, flows and clean UI that make sense on the first try.</span>
         </a>
 
-        <a href="#about" class="home-card flex flex-col gap-3.5 p-5 xl:left-[87.7em] xl:top-[30.85em] xl:w-[18.125em] xl:rotate-3 xl:gap-[0.625em] xl:px-[1.75em] xl:py-[1.625em]">
+        <a v-reveal href="#about" class="home-card flex flex-col gap-3.5 p-5 xl:left-[87.7em] xl:top-[30.85em] xl:w-[18.125em] xl:rotate-3 xl:gap-[0.625em] xl:px-[1.75em] xl:py-[1.625em]">
           <!-- Three small circles (decoration) -->
           <span aria-hidden="true" class="hidden font-ui font-medium xl:flex">
             <span class="home-dot bg-inverse text-on-inverse"><span class="text-[0.8125em] tracking-[0.1em]">LJ</span></span>
@@ -160,6 +163,7 @@ const letterAngle = 360 / badgeLetters.length
         <a
           v-for="chip in chips"
           :key="chip.name"
+          v-reveal
           :href="chip.to"
           class="home-card flex items-center gap-3.5 p-3 xl:w-[15.625em] xl:gap-[0.875em] xl:p-[0.875em]"
           :class="chip.place"
