@@ -58,7 +58,7 @@ onMounted(() => {
   >
     <a
       href="#home"
-      class="line-link justify-self-start whitespace-nowrap font-serif text-[22px] leading-[1.2] xl:text-[1.875em]"
+      class="press justify-self-start whitespace-nowrap font-serif text-[22px] leading-[1.2] xl:text-[1.875em]"
       :class="isOpen ? 'text-primary' : 'text-alabaster focus-visible:outline-alabaster'"
       @click="setMenu(false)"
     >
