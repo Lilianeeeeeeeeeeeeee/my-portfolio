@@ -1,2 +1,200 @@
 /* Loads Tailwind CSS */
 @import "tailwindcss";
+
+/* dark: classes work inside anything with class="dark" */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- 1. Colours: light is the default ---------- */
+:root {
+  color-scheme: light;
+
+  --page: #E5E4E2;        /* page background */
+  --surface: #F2F1EF;     /* cards */
+  --inverse: #0A0A0A;     /* main buttons */
+  --accent: #536878;      /* accent shapes */
+
+  --primary: #0A0A0A;     /* main text */
+  --secondary: #3A3F45;   /* softer text */
+  --meta: #5E6670;        /* small details */
+  --link: #3F5263;        /* accent text and links */
+  --on-inverse: #E5E4E2;  /* text on main buttons */
+  --on-accent: #FFFFFF;   /* text on accent shapes */
+
+  --rule: #C9C8C5;        /* thin lines */
+  --strong: #0A0A0A;      /* strong lines */
+  --focus: #3F5263;       /* keyboard focus outline */
+  --error: #B3261E;       /* form errors */
+}
+
+/* Same names, dark values */
+.dark {
+  color-scheme: dark;
+
+  --page: #0A0A0A;
+  --surface: #16181B;
+  --inverse: #E5E4E2;
+  --accent: #8FA3B3;
+
+  --primary: #E5E4E2;
+  --secondary: #B8BCC2;
+  --meta: #B8BCC2;
+  --link: #8FA3B3;
+  --on-inverse: #0A0A0A;
+  --on-accent: #0A0A0A;
+
+  --rule: #2A2E33;
+  --strong: #E5E4E2;
+  --focus: #8FA3B3;
+  --error: #F2B8B5;
+}
+
+/* ---------- 2. Sizes: phone first, then bigger screens ---------- */
+:root {
+  --size-hero: 44px;
+  --size-h2: 34px;
+  --size-h3: 24px;
+  --size-lead: 17px;
+  --size-body: 16px;
+  --size-label: 12px;
+
+  --space-side: 20px;     /* left and right page margin */
+  --space-section: 64px;  /* top and bottom of a section */
+  --space-heading: 40px;  /* heading to content */
+  --space-card: 20px;     /* inside a card */
+  --space-gutter: 16px;   /* between cards */
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --size-hero: 72px;
+    --size-h2: 44px;
+    --size-h3: 26px;
+    --size-lead: 19px;
+    --size-body: 17px;
+
+    --space-side: 40px;
+    --space-section: 88px;
+    --space-card: 24px;
+    --space-gutter: 24px;
+  }
+}
+
+/* Laptop */
+@media (min-width: 1200px) {
+  :root {
+    --size-hero: 92px;
+    --size-h2: 56px;
+    --size-h3: 28px;
+    --size-lead: 20px;
+    --size-body: 18px;
+    --size-label: 13px;
+
+    --space-side: 120px;
+    --space-section: 120px;
+    --space-heading: 56px;
+    --space-card: 32px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1600px) {
+  :root {
+    --size-hero: 112px;
+    --size-h2: 64px;
+    --size-h3: 30px;
+    --size-lead: 22px;
+
+    --space-side: 240px;
+    --space-section: 144px;
+    --space-gutter: 32px;
+  }
+}
+
+/* ---------- 3. Connect my values to Tailwind class names ---------- */
+@theme inline {
+  /* Colours, such as bg-page and text-primary. "initial" removes Tailwind's own colours. */
+  --color-*: initial;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-inverse: var(--inverse);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-meta: var(--meta);
+  --color-link: var(--link);
+  --color-on-inverse: var(--on-inverse);
+  --color-on-accent: var(--on-accent);
+  --color-rule: var(--rule);
+  --color-strong: var(--strong);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+
+  /* These stay the same in light and dark */
+  --color-onyx: #0A0A0A;
+  --color-slate: #536878;
+  --color-alabaster: #E5E4E2;
+
+  /* Fonts: font-serif for headings, font-ui for buttons, font-sans for reading */
+  --font-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-ui: "Poppins", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Text sizes, such as text-hero and text-body */
+  --text-*: initial;
+  --text-hero: var(--size-hero);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.02em;
+  --text-h2: var(--size-h2);
+  --text-h2--line-height: 1.1;
+  --text-h3: var(--size-h3);
+  --text-h3--line-height: 1.2;
+  --text-lead: var(--size-lead);
+  --text-lead--line-height: 1.5;
+  --text-body: var(--size-body);
+  --text-body--line-height: 1.65;
+  --text-small: 14px;
+  --text-small--line-height: 1.45;
+  --text-ui: 16px;
+  --text-ui--line-height: 1;
+  --text-label: var(--size-label);
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.1em;
+
+  /* Spacing, such as px-side, py-section and gap-gutter */
+  --spacing-side: var(--space-side);
+  --spacing-section: var(--space-section);
+  --spacing-heading: var(--space-heading);
+  --spacing-card: var(--space-card);
+  --spacing-gutter: var(--space-gutter);
+
+  /* Corners and shadow */
+  --radius-*: initial;
+  --radius-input: 12px;
+  --radius-tile: 14px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-*: initial;
+  --shadow-float: 0 12px 32px rgb(10 10 10 / 0.10), 0 2px 6px rgb(10 10 10 / 0.06);
+
+  /* Screen sizes: 576, 768, 992, 1200 and 1600 px */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 36rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 62rem;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: 100rem;
+}
+
+/* ---------- 4. Basic styles for every page ---------- */
+@layer base {
+  body {
+    @apply bg-page font-sans text-body text-primary;
+  }
+
+  /* Clear outline for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
