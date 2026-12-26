@@ -6,6 +6,7 @@
       <HomeSection />
       <AboutSection />
       <ProjectsSection />
+      <CertificationsSection />
       <SkillsSection />
     </main>
     <SiteFooter />
