@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 628" width="1280" height="628" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 1. Architecture and site map</title>
+  <desc id="desc">Code goes from VS Code to GitHub, then to Vercel, then to the browser. The one-page website has six sections: Home, About, Projects, Certifications, Skills and Contact.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3F5263"/></marker>
+  </defs>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #0A0A0A; }
+    .heading { font-size: 24px; font-weight: bold; }
+    .name { font-size: 20px; font-weight: bold; text-anchor: middle; }
+    .note { font-size: 16px; fill: #3A3F45; text-anchor: middle; }
+    .light { fill: #E5E4E2; }
+    .box { fill: #F2F1EF; stroke: #536878; stroke-width: 2; }
+    .dark { fill: #0A0A0A; }
+    .line { fill: none; stroke: #3F5263; stroke-width: 2; }
+    .rule { stroke: #C9C8C5; }
+  </style>
+  <rect width="1280" height="628" fill="#E5E4E2"/>
+  <!-- Part 1: how the site goes online -->
+  <text class="heading" x="40" y="52">How the site goes online</text>
+  <rect class="box" x="40" y="84" width="210" height="108" rx="12"/>
+  <text class="name" x="145" y="122">VS Code</text>
+  <text class="note" x="145" y="148">I write the code</text>
+  <text class="note" x="145" y="168">on my computer</text>
+  <rect class="box" x="370" y="84" width="210" height="108" rx="12"/>
+  <text class="name" x="475" y="122">GitHub</text>
+  <text class="note" x="475" y="148">Keeps the code and</text>
+  <text class="note" x="475" y="168">its history</text>
+  <rect class="box" x="700" y="84" width="210" height="108" rx="12"/>
+  <text class="name" x="805" y="122">Vercel</text>
+  <text class="note" x="805" y="148">Builds the site and</text>
+  <text class="note" x="805" y="168">puts it online</text>
+  <rect class="box" x="1030" y="84" width="210" height="108" rx="12"/>
+  <text class="name" x="1135" y="122">Browser</text>
+  <text class="note" x="1135" y="148">The visitor opens</text>
+  <text class="note" x="1135" y="168">the site</text>
+  <text class="note" x="310" y="126">git push</text>
+  <path class="line" d="M258 138H356" marker-end="url(#arrow)"/>
+  <text class="note" x="640" y="126">auto deploy</text>
+  <path class="line" d="M588 138H686" marker-end="url(#arrow)"/>
+  <text class="note" x="970" y="126">web address</text>
+  <path class="line" d="M918 138H1016" marker-end="url(#arrow)"/>
+  <!-- Part 2: site map -->
+  <path class="rule" d="M40 238H1240"/>
+  <text class="heading" x="40" y="288">Site map (one page)</text>
+  <rect class="dark" x="490" y="316" width="300" height="84" rx="12"/>
+  <text class="name light" x="640" y="354">Portfolio website</text>
+  <text class="note light" x="640" y="380">Header menu links to each section</text>
+  <path class="line" d="M640 400V440M130 440H1150"/>
+  <path class="line" d="M130 440V472" marker-end="url(#arrow)"/>
+  <rect class="box" x="40" y="480" width="180" height="108" rx="12"/>
+  <text class="name" x="130" y="518">Home</text>
+  <text class="note" x="130" y="544">Name, photo</text>
+  <text class="note" x="130" y="564">and introduction</text>
+  <path class="line" d="M334 440V472" marker-end="url(#arrow)"/>
+  <rect class="box" x="244" y="480" width="180" height="108" rx="12"/>
+  <text class="name" x="334" y="518">About</text>
+  <text class="note" x="334" y="544">Who I am and</text>
+  <text class="note" x="334" y="564">what I study</text>
+  <path class="line" d="M538 440V472" marker-end="url(#arrow)"/>
+  <rect class="box" x="448" y="480" width="180" height="108" rx="12"/>
+  <text class="name" x="538" y="518">Projects</text>
+  <text class="note" x="538" y="544">Three projects</text>
+  <text class="note" x="538" y="564">and a filter</text>
+  <path class="line" d="M742 440V472" marker-end="url(#arrow)"/>
+  <rect class="box" x="652" y="480" width="180" height="108" rx="12"/>
+  <text class="name" x="742" y="518">Certifications</text>
+  <text class="note" x="742" y="544">Certificates and</text>
+  <text class="note" x="742" y="564">Verify links</text>
+  <path class="line" d="M946 440V472" marker-end="url(#arrow)"/>
+  <rect class="box" x="856" y="480" width="180" height="108" rx="12"/>
+  <text class="name" x="946" y="518">Skills</text>
+  <text class="note" x="946" y="544">What I can do</text>
+  <text class="note" x="946" y="564">and use</text>
+  <path class="line" d="M1150 440V472" marker-end="url(#arrow)"/>
+  <rect class="box" x="1060" y="480" width="180" height="108" rx="12"/>
+  <text class="name" x="1150" y="518">Contact</text>
+  <text class="note" x="1150" y="544">Email, links</text>
+  <text class="note" x="1150" y="564">and a form</text>
+</svg>
