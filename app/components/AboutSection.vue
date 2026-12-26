@@ -12,7 +12,7 @@ const facts = [
     Phone and tablet: everything is stacked, with a ring at the right edge.
     Laptop and desktop (xl): the title and curved line are on the left, the text is on the right.
   -->
-  <section id="about" class="relative overflow-hidden border-t border-rule px-side py-section">
+  <section id="about" class="relative overflow-hidden px-side py-section">
     <!-- Dashed ring with two dots and a sparkle (decoration, phone and tablet only) -->
     <div v-reveal aria-hidden="true" class="absolute -right-[42px] top-[62.5px] size-[92px] md:-right-[58px] md:top-[52px] md:size-[156px] xl:hidden">
       <svg viewBox="0 0 156 156" class="size-full overflow-visible">

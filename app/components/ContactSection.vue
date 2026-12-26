@@ -8,7 +8,8 @@ const contactLinks = [
 </script>
 
 <template>
-  <section id="contact" class="contact overflow-hidden border-t border-rule px-side py-section">
+  <!-- "overflow-x-clip" only hides what goes past the sides, so the turning dots are not cut off at the top -->
+  <section id="contact" class="contact overflow-x-clip px-side py-section">
     <div v-reveal class="relative">
       <!-- Circle with a dashed ring, two dots and a sparkle, behind the panel (decoration) -->
       <div

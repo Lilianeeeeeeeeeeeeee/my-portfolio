@@ -98,6 +98,9 @@ const letterAngle = 360 / badgeLetters.length
           class="absolute left-1/2 top-2 h-[335px] w-[273px] -translate-x-1/2 object-cover md:h-[502px] md:w-[410px] xl:top-[25.8em] xl:h-[41.8em] xl:w-[34.125em]"
         >
 
+        <!-- On laptops, the photo and circle fade into the page colour, so they don't end in a flat cut above About -->
+        <div class="absolute bottom-0 left-1/2 hidden h-[8em] w-screen -translate-x-1/2 bg-linear-to-t from-page to-transparent xl:block" />
+
         <!-- Round text badge (decoration). It turns the other way. -->
         <svg
           viewBox="0 0 128 128"

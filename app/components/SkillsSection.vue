@@ -3,7 +3,7 @@ import { skills } from '~/data/skills'
 </script>
 
 <template>
-  <section id="skills" class="border-t border-rule px-side py-section">
+  <section id="skills" class="px-side py-section">
     <div v-reveal>
       <p class="font-ui text-label uppercase text-meta">Skills</p>
       <h2 class="mt-3 font-serif text-h2">What I work with.</h2>

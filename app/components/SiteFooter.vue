@@ -1,7 +1,7 @@
 <template>
   <!-- class="dark" keeps the footer dark, even in light mode -->
   <footer
-    class="dark flex flex-col items-start gap-[10px] border-t border-rule bg-page px-side py-8 text-primary
+    class="dark flex flex-col items-start gap-[10px] bg-page px-side py-8 text-primary
            xl:flex-row xl:items-center xl:justify-between"
   >
     <p class="font-serif text-h3">Lhyzl Jhyn Dooma</p>

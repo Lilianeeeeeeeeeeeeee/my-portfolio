@@ -14,7 +14,7 @@ const shownProjects = computed(() => {
 </script>
 
 <template>
-  <section id="projects" class="projects relative overflow-hidden border-t border-rule px-side py-section">
+  <section id="projects" class="projects relative overflow-hidden px-side py-section">
     <!-- Circle with a dashed ring and two dots, half outside the right edge (decoration) -->
     <div
       v-reveal
