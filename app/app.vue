@@ -4,6 +4,7 @@
     <SiteHeader />
     <main>
       <HomeSection />
+      <AboutSection />
     </main>
     <SiteFooter />
   </div>
