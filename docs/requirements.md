@@ -38,3 +38,11 @@ The site has no user accounts, database, admin panel or server code of its own.
 
 - **How it goes online:** I write the code in VS Code and push it to GitHub. Vercel builds the site from GitHub and puts it online. Visitors open it in their browser.
 - **Site map:** The site is one page. Each menu link moves the visitor to one of the six sections.
+
+## Wireframes
+
+![Grey wireframes of the Home section side by side: desktop on the left and phone on the right.](figures/figure-2-wireframes.png)
+
+**Figure 2.** Desktop (1920 × 1080) and mobile (360) wireframes of the Home section, created in Figma before coding.
+
+The full-colour designs are in `docs/mockups`, in light and dark.
