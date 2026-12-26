@@ -247,12 +247,13 @@
     }
   }
 
-  /* Home, once when the page loads: fades in softly */
+  /* Home, once when the page loads: fades in softly.
+     It starts at 1%, not 0: Chrome skips fully invisible items when it measures loading speed (LCP). */
   --animate-home: home-in 0.6s ease-out;
 
   @keyframes home-in {
     from {
-      opacity: 0;
+      opacity: 0.01;
     }
   }
 
