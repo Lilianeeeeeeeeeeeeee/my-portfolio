@@ -61,7 +61,7 @@ const facts = [
         v-for="fact in facts"
         :key="fact.label"
         v-reveal
-        class="flex flex-col gap-3.5 rounded-card border border-rule bg-surface p-5 xl:p-6"
+        class="rise flex flex-col gap-3.5 rounded-card border border-rule bg-surface transition-[translate,border-color] duration-200 ease-out hover:border-slate p-5 xl:p-6"
       >
         <dt class="font-ui text-label uppercase text-meta">{{ fact.label }}</dt>
         <dd class="font-serif text-h3">{{ fact.text }}</dd>

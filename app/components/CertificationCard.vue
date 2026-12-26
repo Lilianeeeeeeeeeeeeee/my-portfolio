@@ -4,10 +4,10 @@ defineProps({ certification: Object })
 </script>
 
 <template>
-  <article class="rounded-card border border-rule bg-surface p-4">
+  <article class="group card rounded-card border border-rule bg-surface p-4">
     <!-- The Sololearn logo, centered on white in light and dark mode -->
     <div class="relative flex aspect-4/3 items-center justify-center rounded-tile bg-[#FFFFFF]">
-      <img src="/images/sololearn.svg" alt="Sololearn logo" width="134" height="134" loading="lazy" class="h-[42%] w-auto">
+      <img src="/images/sololearn.svg" alt="Sololearn logo" width="134" height="134" loading="lazy" class="h-[42%] w-auto transition-[scale] duration-250 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105">
 
       <!-- Round seal on the bottom right corner (decoration) -->
       <div
@@ -25,14 +25,14 @@ defineProps({ certification: Object })
       <h3 class="font-serif text-h3">{{ certification.title }}</h3>
       <p class="text-small text-secondary">{{ certification.issuer }} · {{ certification.date }}</p>
 
-      <!-- Opens in a new tab. The extra padding makes it easier to tap. The negative margin keeps the layout the same. -->
+      <!-- Opens in a new tab. "card-link" stretches it over the whole card. -->
       <a
         :href="certification.link"
         target="_blank"
         rel="noopener noreferrer"
-        class="group press -my-3.5 flex items-center gap-1.5 py-3.5 font-ui text-ui text-link hover:text-primary focus-visible:text-primary"
+        class="card-link flex items-center gap-1.5 font-ui text-ui text-link"
       >
-        <span class="underline decoration-1 group-hover:decoration-2 group-focus-visible:decoration-2">Verify</span>
+        <span class="card-line">Verify</span>
         <span class="sr-only">{{ certification.title }} (opens in a new tab)</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="arrow size-3.5">
           <path d="M4.667 11.333 11.333 4.667M11.333 10.667V4.667H5.333" stroke-width="1.333" />

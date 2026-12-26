@@ -225,6 +225,7 @@
   --shadow-*: initial;
   --shadow-float: 0 12px 32px rgb(10 10 10 / 0.10), 0 2px 6px rgb(10 10 10 / 0.06);
   --shadow-lift: 0 12px 28px var(--shade), 0 3px 8px var(--shade); /* a bit stronger, for hover */
+  --shadow-card: 0 20px 48px var(--shade); /* softer and bigger, for clickable cards */
 
   /* Slow turns: animate-ring (Home, Projects and Contact) and animate-badge (Home, "reverse" goes the other way) */
   --animate-ring: turn 80s linear infinite;
@@ -308,9 +309,9 @@
   @apply cursor-pointer transition duration-200 ease-out motion-safe:active:scale-97 active:duration-100;
 }
 
-/* Buttons and clickable cards: also move up 3px with a stronger shadow */
-@utility lift {
-  @apply press hover:shadow-lift focus-visible:shadow-lift motion-safe:hover:-translate-y-[3px] motion-safe:focus-visible:-translate-y-[3px];
+/* Moves up 3px. Used alone on boxes that aren't clickable. */
+@utility rise {
+  @apply motion-safe:hover:-translate-y-[3px];
 
   /* Fills the 3px gap below the lifted item, so it doesn't shake when the mouse is on its bottom edge */
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -323,14 +324,50 @@
   }
 }
 
+/* Buttons and the Home cards: also get a stronger shadow and the press effect */
+@utility lift {
+  @apply press rise hover:shadow-lift focus-visible:shadow-lift motion-safe:focus-visible:-translate-y-[3px];
+}
+
 /* Text links: an underline fades in */
 @utility line-link {
   @apply press underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-current focus-visible:decoration-current;
 }
 
-/* The arrow inside a link or button with class="group": moves 3px up and to the right */
+/*
+  A card that opens a link: moves up 6px with a softer shadow and a Blue Slate border.
+  The outline goes around the whole card when its link has the keyboard focus.
+  Only these four things change smoothly, so the fade-in from v-reveal is not disturbed.
+*/
+@utility card {
+  @apply relative transition-[translate,scale,box-shadow,border-color] duration-250 ease-out
+         hover:border-slate hover:shadow-card motion-safe:hover:-translate-y-1.5
+         has-focus-visible:border-slate has-focus-visible:shadow-card motion-safe:has-focus-visible:-translate-y-1.5
+         has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-focus
+         motion-safe:active:scale-99 active:duration-100;
+}
+
+/*
+  The one link inside a card. Its invisible ::after layer covers the whole card, so the whole card is clickable.
+  It is a little bigger than the card, so clicks on the edge still work while the card moves up or shrinks.
+*/
+@utility card-link {
+  @apply outline-none after:absolute after:-inset-1 motion-safe:group-hover:after:-bottom-3;
+}
+
+/* The words of that link. With a mouse, the underline appears on hover. Touch screens always show it. */
+@utility card-line {
+  @apply underline transition-colors duration-250 group-hover:decoration-current group-has-focus-visible:decoration-current;
+
+  @media (hover: hover) {
+    text-decoration-color: transparent;
+  }
+}
+
+/* The arrow inside a link, button or card with class="group": moves 3px up and to the right */
 @utility arrow {
   @apply transition duration-200 ease-out
          motion-safe:group-hover:translate-x-[3px] motion-safe:group-hover:-translate-y-[3px]
-         motion-safe:group-focus-visible:translate-x-[3px] motion-safe:group-focus-visible:-translate-y-[3px];
+         motion-safe:group-focus-visible:translate-x-[3px] motion-safe:group-focus-visible:-translate-y-[3px]
+         motion-safe:group-has-focus-visible:translate-x-[3px] motion-safe:group-has-focus-visible:-translate-y-[3px];
 }
