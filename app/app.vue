@@ -8,6 +8,7 @@
       <ProjectsSection />
       <CertificationsSection />
       <SkillsSection />
+      <ContactSection />
     </main>
     <SiteFooter />
   </div>
