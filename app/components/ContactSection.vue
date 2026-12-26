@@ -5,10 +5,6 @@ const contactLinks = [
   { name: 'GitHub', link: 'https://github.com/Lilianeeeeeeeeeeeeee', newTab: true },
   { name: 'Facebook', link: 'https://www.facebook.com/thisntlilies', newTab: true }
 ]
-
-// The same look for all three fields and their labels
-const labelStyle = 'font-ui text-label uppercase text-secondary'
-const fieldStyle = 'mt-2 block w-full rounded-input border border-rule bg-page px-4 text-body placeholder:text-meta'
 </script>
 
 <template>
@@ -59,33 +55,7 @@ const fieldStyle = 'mt-2 block w-full rounded-input border border-rule bg-page p
           </ul>
         </div>
 
-        <!-- The form does not send yet. "prevent" stops the page from reloading. -->
-        <form class="flex flex-col items-start gap-4 xl:gap-[18px]" @submit.prevent>
-          <div class="w-full">
-            <label for="name" class="block" :class="labelStyle">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" class="h-13" :class="fieldStyle">
-          </div>
-
-          <div class="w-full">
-            <label for="email" class="block" :class="labelStyle">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" class="h-13" :class="fieldStyle">
-          </div>
-
-          <div class="w-full">
-            <label for="message" class="block" :class="labelStyle">Message</label>
-            <textarea id="message" name="message" placeholder="Tell me about your project" class="h-[150px] resize-none py-3.5" :class="fieldStyle" />
-          </div>
-
-          <button
-            type="submit"
-            class="flex w-full items-center justify-center gap-2 rounded-pill bg-inverse px-6 py-3.5 font-ui text-ui text-on-inverse hover:bg-accent hover:text-on-accent xl:w-auto"
-          >
-            Send message
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4">
-              <path d="M4.667 11.333 11.333 4.667M11.333 10.667V4.667H5.333" />
-            </svg>
-          </button>
-        </form>
+        <ContactForm />
       </div>
     </div>
   </section>
