@@ -2,30 +2,34 @@
 
 Personal portfolio website of Lhyzl Jhyn T. Dooma, a BSIT III student at Caraga State University - Main Campus. It is my final project for IT 110.
 
-**Status:** in progress. The project is set up, but the pages are not built yet.
-
 **Live site:** https://lhyzldooma.vercel.app/
 
-## Planned features
+[![The Home section on desktop, with my name, my photo and cards that link to other sections.](docs/screenshots/desktop-home.png)](https://lhyzldooma.vercel.app/)
 
-None of these are finished yet.
+More screenshots, including phone size and dark mode, are in [docs/screenshots](docs/screenshots).
 
-- [ ] Home, About, Projects, Certifications, Skills and Contact sections
-- [ ] Responsive layout for phones, tablets, laptops and desktops
-- [ ] Light and dark theme switch that remembers your choice
-- [ ] Mobile menu
-- [ ] Project filter by category
-- [ ] Contact form that checks each field before sending
+## Features
+
+- **Six sections on one page:** Home, About, Projects, Certifications, Skills and Contact
+- **Responsive layout:** fits screens from 360 to 1920 pixels wide
+- **Light and dark mode:** follows the device setting at first, then remembers the visitor's choice
+- **Menu:** highlights the current section, and folds behind a button on phones and tablets
+- **Project filter:** shows All, Web, Design or School projects
+- **Certificates:** each one has a link to verify it on Sololearn
+- **Contact form:** checks each field, shows errors beside the fields, and sends the message through Formspree
+- **Animations:** sections fade in while scrolling, and motion is reduced for visitors who ask for that on their device
 
 ## Tech stack
 
-| Tool | Used for | Status |
-|---|---|---|
-| Nuxt 4 (Vue 3) | Building the site from components | Set up |
-| HTML, CSS, JavaScript | Structure, styles and features | In use as the site is built |
-| Tailwind CSS | Styling with my own colours, fonts and spacing | Set up |
-| Git and GitHub | Saving and sharing the code | In use |
-| Vercel | Hosting the live site | In use |
+| Tool | Used for |
+|---|---|
+| Nuxt 4 (Vue 3) | Building the site from components |
+| HTML, CSS, JavaScript | Structure, styles and features |
+| Tailwind CSS 4 | Styling with my own colours, fonts and spacing |
+| Formspree | Receiving messages from the contact form |
+| Figma | Designing the site before coding |
+| Git and GitHub | Saving and sharing the code |
+| Vercel | Hosting the live site |
 
 ## Folder structure
 
@@ -33,14 +37,20 @@ None of these are finished yet.
 my-portfolio/
 ├── app/
 │   ├── assets/css/        (shared styles)
-│   └── app.vue            (main page file)
+│   ├── components/        (sections, cards, menu and form)
+│   ├── composables/       (shared code for the theme and the menu highlight)
+│   ├── data/              (lists of projects, certificates and skills)
+│   ├── plugins/           (fade-in animation on scroll)
+│   └── app.vue            (puts the sections together)
 ├── docs/
+│   ├── figures/           (site map and wireframes)
+│   ├── mockups/           (full-colour designs, light and dark)
+│   ├── screenshots/       (pictures of the finished site)
 │   ├── issues-log.md      (problems and how I fixed them)
-│   └── references.md      (sources I used)
-├── public/                (files served as they are)
-│   ├── images/
-│   ├── favicon.ico
-│   └── robots.txt
+│   ├── references.md      (sources I used)
+│   ├── requirements.md    (what the site must do)
+│   └── test-cases.md      (tests and their results)
+├── public/                (images, favicon and robots.txt)
 ├── .gitignore
 ├── nuxt.config.ts         (Nuxt settings)
 ├── package.json           (project details and packages)
@@ -48,8 +58,6 @@ my-portfolio/
 ├── tsconfig.json          (editor settings made by Nuxt)
 └── README.md
 ```
-
-Planned folders: `app/components/` for the sections, and `app/data/` for the project, certificate and skill lists.
 
 ## Setup
 
@@ -77,6 +85,27 @@ To make the finished static site, run:
 ```bash
 npm run generate
 ```
+
+## Deployment
+
+The site is hosted on Vercel, which is connected to this GitHub repo.
+
+1. I push my code to the `main` branch on GitHub.
+2. Vercel sees the new commit and builds the site.
+3. When the build is finished, Vercel updates the [live site](https://lhyzldooma.vercel.app/).
+
+## Testing
+
+The test results, including browsers and Lighthouse scores, are in [docs/test-cases.md](docs/test-cases.md). It also lists the tests that are not done yet.
+
+## Credits
+
+- **Fonts:** [DM Serif Display](https://fonts.google.com/specimen/DM+Serif+Display), [Inter](https://fonts.google.com/specimen/Inter) and [Poppins](https://fonts.google.com/specimen/Poppins), from Google Fonts
+- **Icons:** some are based on [Lucide](https://lucide.dev/)
+- **Sololearn logo:** belongs to [Sololearn](https://www.sololearn.com/), and is only used to show who gave the certificates
+- **Tools:** [Nuxt](https://nuxt.com/), [Vue](https://vuejs.org/), [Tailwind CSS](https://tailwindcss.com/), [Formspree](https://formspree.io/), [Figma](https://www.figma.com/) and [Vercel](https://vercel.com/)
+
+More details about the sources are in [docs/references.md](docs/references.md).
 
 ## Author
 
