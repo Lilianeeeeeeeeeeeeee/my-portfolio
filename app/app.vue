@@ -1,10 +1,11 @@
 <template>
   <div>
     <NuxtRouteAnnouncer />
-    <!-- Temporary text until the sections are built -->
-    <main class="px-side py-section">
-      <h1 class="font-serif text-h2">Lhyzl Jhyn T. Dooma</h1>
-      <p class="mt-4 text-secondary">My portfolio is being built.</p>
+    <SiteHeader />
+    <!-- Temporary dark area until the Home section is built -->
+    <main id="home" class="min-h-screen bg-onyx px-side py-section text-alabaster">
+      <h1 class="mt-10 font-serif text-h2">Lhyzl Jhyn T. Dooma</h1>
+      <p class="mt-4">My portfolio is being built.</p>
     </main>
   </div>
 </template>
