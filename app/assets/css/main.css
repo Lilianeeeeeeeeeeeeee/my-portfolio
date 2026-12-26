@@ -204,6 +204,15 @@
     }
   }
 
+  /* Home, once when the page loads: fades in softly */
+  --animate-home: home-in 0.6s ease-out;
+
+  @keyframes home-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* Screen sizes: 576, 768, 992, 1200 and 1600 px */
   --breakpoint-*: initial;
   --breakpoint-sm: 36rem;

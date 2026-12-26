@@ -40,9 +40,10 @@ const letterAngle = 360 / badgeLetters.length
     Phone and tablet: the text, photo and cards are stacked.
     Laptop and desktop (xl): everything has a fixed place on a stage.
     The stage is measured in "em", so it all grows with the screen.
+    It fades in once when the page loads. The background is there right away.
   -->
   <section id="home" class="home relative overflow-hidden">
-    <div class="relative pt-[68px] xl:left-1/2 xl:h-[67.5em] xl:w-[120em] xl:-translate-x-1/2 xl:pt-0 xl:text-stage">
+    <div class="motion-safe:animate-home relative pt-[68px] xl:left-1/2 xl:h-[67.5em] xl:w-[120em] xl:-translate-x-1/2 xl:pt-0 xl:text-stage">
       <!-- Heading, welcome text and button -->
       <div class="flex flex-col items-center px-side pb-6 pt-8 text-center text-alabaster xl:absolute xl:inset-x-0 xl:top-[5.5em] xl:p-0">
         <h1 class="font-serif text-hero xl:text-[7em]">
