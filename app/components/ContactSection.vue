@@ -1,7 +1,9 @@
 <script setup>
-const socials = [
-  { name: 'GitHub', link: 'https://github.com/Lilianeeeeeeeeeeeeee' },
-  { name: 'Facebook', link: 'https://www.facebook.com/thisntlilies' }
+// The three buttons. "mailto:" opens the visitor's email app, so it doesn't need a new tab.
+const contactLinks = [
+  { name: 'Email', link: 'mailto:lhyzljhyn.dooma@carsu.edu.ph', newTab: false },
+  { name: 'GitHub', link: 'https://github.com/Lilianeeeeeeeeeeeeee', newTab: true },
+  { name: 'Facebook', link: 'https://www.facebook.com/thisntlilies', newTab: true }
 ]
 
 // The same look for all three fields and their labels
@@ -41,15 +43,15 @@ const fieldStyle = 'mt-2 block w-full rounded-input border border-rule bg-page p
           <a href="mailto:lhyzljhyn.dooma@carsu.edu.ph" class="text-lead text-link underline wrap-anywhere">lhyzljhyn.dooma@carsu.edu.ph</a>
 
           <ul class="flex flex-wrap gap-2">
-            <li v-for="social in socials" :key="social.name">
+            <li v-for="item in contactLinks" :key="item.name">
               <a
-                :href="social.link"
-                target="_blank"
+                :href="item.link"
+                :target="item.newTab ? '_blank' : undefined"
                 rel="noopener noreferrer"
                 class="flex items-center gap-2 rounded-pill border border-strong px-4 py-2.5 font-ui text-ui hover:bg-inverse hover:text-on-inverse xl:px-[18px]"
               >
-                {{ social.name }}
-                <span class="sr-only">(opens in a new tab)</span>
+                {{ item.name }}
+                <span v-if="item.newTab" class="sr-only">(opens in a new tab)</span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4">
                   <path d="M4.667 11.333 11.333 4.667M11.333 10.667V4.667H5.333" />
                 </svg>
