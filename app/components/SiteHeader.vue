@@ -42,12 +42,12 @@ onMounted(() => {
 <template>
   <!--
     The header sits on top of the dark part of Home.
-    Laptop text is 12px and desktop text is 16px. Sizes in "em" follow
-    the text size, so the whole header grows with it.
+    On laptops its text grows with the screen, like Home. Sizes in "em"
+    follow the text size, so the whole header grows with it.
   -->
   <header
     class="inset-x-0 top-0 z-10 flex items-center justify-between px-side py-3 font-ui text-ui
-           xl:grid xl:grid-cols-[1fr_auto_1fr] xl:px-[12.5%] xl:py-[1em] xl:text-[12px] 2xl:text-[16px]"
+           xl:grid xl:grid-cols-[1fr_auto_1fr] xl:px-[calc(50%-45em)] xl:py-[1em] xl:text-stage"
     :class="isOpen ? 'fixed bg-page' : 'absolute'"
     @focusout="closeIfFocusLeaves"
   >
