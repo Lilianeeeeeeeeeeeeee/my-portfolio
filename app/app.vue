@@ -5,6 +5,7 @@
     <main>
       <HomeSection />
       <AboutSection />
+      <SkillsSection />
     </main>
     <SiteFooter />
   </div>
