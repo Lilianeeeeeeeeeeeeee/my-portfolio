@@ -4,7 +4,7 @@ Tests of the live site, https://lhyzldooma.vercel.app/, matched to the requireme
 
 - **Date tested:** December 26, 2026
 - **Version tested:** commit `cce2fb7`. GitHub shows that Vercel finished deploying it, and the live `favicon.ico`, the file changed in that commit, is identical to the one in the repo.
-- **How:** automated browser tests with Playwright, axe-core for accessibility, and Lighthouse for speed. These ran on one Windows 11 computer. TC-08, TC-09 and TC-18 were done by hand.
+- **How:** automated browser tests with Playwright, axe-core for accessibility, and Lighthouse for speed. These ran on one Windows 11 computer. TC-08, TC-09, TC-18 and the Verify links in TC-14 were done by hand.
 
 **Result:** *Passed* means it worked in the test. *Partly passed* means some runs missed the target. *To do* means I still have to test it myself.
 
@@ -25,7 +25,7 @@ Tests of the live site, https://lhyzldooma.vercel.app/, matched to the requireme
 | TC-11 | FR-05 | Open the site for the first time on a device set to dark mode. | The site starts in dark mode. | It starts in dark mode. | Passed |
 | TC-12 | FR-06 | Click All, Web, Design and School. | Only the projects in that category show. | All, Web and School show 3 projects. Design shows 2. These match the project list. | Passed |
 | TC-13 | FR-07 | Go to Skills. | My skills show. | Three groups show, with 13 tags in total. | Passed |
-| TC-14 | FR-08 | Go to Certifications and check each Verify link. | Three certificates show, and each link opens its certificate. | Three certificates show, and all three links respond (status 200). Seeing the certificate in a private window is not tested yet. | To do |
+| TC-14 | FR-08 | Go to Certifications and check each Verify link. | Three certificates show, and each link opens its certificate. | Three certificates show, and all three links open the right certificate in a private window. | Passed |
 
 ## Table 2. Non-functional test cases
 
@@ -72,7 +72,7 @@ The Performance score changed a lot between runs. The low scores came from runs 
 
 - [x] TC-08: send a real message with the form, and check that it arrives.
 - [x] TC-09: click the Email button, and check that my email app opens.
-- [ ] TC-14: open the three Verify links in a private window.
+- [x] TC-14: open the three Verify links in a private window.
 - [ ] TC-16: run https://pagespeed.web.dev/ on the live site, to compare the speed on a different computer.
 - [x] TC-18: test on a real iPhone and a real Android phone.
 
