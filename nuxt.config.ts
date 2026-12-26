@@ -30,6 +30,9 @@ export default defineNuxtConfig({
   // Shared styles for the whole site
   css: ['~/assets/css/main.css'],
 
+  // Put the CSS inside the page itself, so the browser doesn't wait for a separate file
+  features: { inlineStyles: true },
+
   // Lets Tailwind make the CSS for the classes I use
   vite: {
     plugins: [tailwindcss()]
