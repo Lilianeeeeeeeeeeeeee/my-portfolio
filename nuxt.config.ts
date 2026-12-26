@@ -18,6 +18,17 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400&family=Poppins:wght@500&display=swap' }
+      ],
+      script: [
+        // Pick the theme before the page shows, so the wrong one never flashes:
+        // use the saved choice, or the visitor's device setting
+        {
+          innerHTML: `{
+            const saved = localStorage.getItem('theme')
+            const deviceIsDark = matchMedia('(prefers-color-scheme: dark)').matches
+            document.documentElement.classList.toggle('dark', saved ? saved === 'dark' : deviceIsDark)
+          }`
+        }
       ]
     }
   },

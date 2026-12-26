@@ -1,4 +1,6 @@
 <script setup>
+const { isDark, toggleTheme } = useTheme()
+
 // The menu links. Each one goes to a section on the page.
 const links = [
   { name: 'Home', to: '#home' },
@@ -44,11 +46,12 @@ const links = [
     </nav>
 
     <div class="hidden items-center gap-[0.75em] justify-self-end xl:flex">
-      <!-- Theme button: moon in light mode, sun in dark mode. It will work in a later step. -->
+      <!-- Theme button: moon in light mode, sun in dark mode -->
       <button
         type="button"
-        aria-label="Switch theme"
+        :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
         class="flex size-[2.75em] items-center justify-center rounded-pill border border-rule bg-surface focus-visible:outline-alabaster"
+        @click="toggleTheme"
       >
         <img src="/images/icons/moon.svg" alt="" width="20" height="20" class="size-[1.25em] dark:hidden">
         <img src="/images/icons/sun.svg" alt="" width="20" height="20" class="hidden size-[1.25em] dark:block">
