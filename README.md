@@ -2,9 +2,9 @@
 
 Personal portfolio website of Lhyzl Jhyn T. Dooma, a BSIT III student at Caraga State University - Main Campus. It is my final project for IT 110.
 
-**Live site:** https://lhyzldooma.vercel.app/
+**Live site:** https://lhyzljhyndooma.vercel.app/
 
-[![The Home section on desktop, with my name, my photo and cards that link to other sections.](docs/screenshots/desktop-home.png)](https://lhyzldooma.vercel.app/)
+[![The Home section on desktop, with my name, my photo and cards that link to other sections.](docs/screenshots/desktop-home.png)](https://lhyzljhyndooma.vercel.app/)
 
 More screenshots, including phone size and dark mode, are in [docs/screenshots](docs/screenshots).
 
@@ -93,7 +93,7 @@ The site is hosted on Vercel, which is connected to this GitHub repo.
 
 1. I push my code to the `main` branch on GitHub.
 2. Vercel sees the new commit and builds the site.
-3. When the build is finished, Vercel updates the [live site](https://lhyzldooma.vercel.app/).
+3. When the build is finished, Vercel updates the [live site](https://lhyzljhyndooma.vercel.app/).
 
 ## Testing
 

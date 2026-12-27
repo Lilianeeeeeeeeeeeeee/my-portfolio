@@ -1,6 +1,6 @@
 # Test cases
 
-Tests of the live site, https://lhyzldooma.vercel.app/, matched to the requirements in [requirements.md](requirements.md).
+Tests of the live site, https://lhyzljhyndooma.vercel.app/, matched to the requirements in [requirements.md](requirements.md).
 
 - **Date tested:** December 26, 2026
 - **Version tested:** commit `cce2fb7`. GitHub shows that Vercel finished deploying it, and the live `favicon.ico`, the file changed in that commit, is identical to the one in the repo.
