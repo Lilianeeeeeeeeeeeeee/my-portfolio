@@ -1,0 +1,25 @@
+# Lhyzl Jhyn T. Dooma | Portfolio
+
+> Portfolio of Lhyzl Jhyn T. Dooma, a BSIT III student at Caraga State University, focused on UI/UX.
+
+The site is one page with six sections: Home, About, Projects, Certifications, Skills and Contact.
+
+## Sections
+
+- [About](https://lhyzljhyndooma.vercel.app/#about): Who I am and what I study
+- [Projects](https://lhyzljhyndooma.vercel.app/#projects): School projects, with a filter
+- [Certifications](https://lhyzljhyndooma.vercel.app/#certifications): Certificates, each with a link to verify it
+- [Skills](https://lhyzljhyndooma.vercel.app/#skills): Design, front-end and tools
+- [Contact](https://lhyzljhyndooma.vercel.app/#contact): Contact links and a message form
+
+## Projects
+
+- [Real-Time Object Color Identifier](https://color-identifier-cv.onrender.com/): A webcam app that names the colours on an object, for people with colour vision deficiency. Role: UI/UX Designer
+- [Pocketly](https://pocketly-frontend-18.vercel.app/): A simulated digital banking app built around saving. Role: UI/UX Designer
+- [CampusCupid](https://campuscupid-9trx.onrender.com/): An anonymous campus dating web app for Caraga State University students. Role: Frontend
+
+## Certifications
+
+- [Introduction to JavaScript](https://www.sololearn.com/certificates/CC-Y4ITU17U): Sololearn, October 3, 2026
+- [Introduction to CSS](https://www.sololearn.com/certificates/CC-PXJ0AEVN): Sololearn, September 30, 2026
+- [Introduction to HTML](https://www.sololearn.com/certificates/CC-BSK3JSHR): Sololearn, September 27, 2026
