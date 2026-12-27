@@ -56,13 +56,15 @@ onMounted(() => {
     :class="isOpen ? 'bg-page' : 'bg-onyx'"
     @focusout="closeIfFocusLeaves"
   >
+    <!-- My logo, the same as the favicon. Screen readers read my name instead of the letters. -->
     <a
       href="#home"
-      class="press justify-self-start whitespace-nowrap font-serif text-[22px] leading-[1.2] xl:text-[1.875em]"
-      :class="isOpen ? 'text-primary' : 'text-alabaster focus-visible:outline-alabaster'"
+      class="press flex size-11 items-center justify-center justify-self-start rounded-[20%] bg-[#536878] font-serif text-[28px] leading-none text-[#E5E4E2] xl:size-[1.6em] xl:text-[1.875em]"
+      :class="{ 'focus-visible:outline-alabaster': !isOpen }"
       @click="setMenu(false)"
     >
-      Lhyzl Jhyn Dooma
+      <span aria-hidden="true">LJ</span>
+      <span class="sr-only">Lhyzl Jhyn Dooma</span>
     </a>
 
     <!-- Menu for laptop and desktop -->
